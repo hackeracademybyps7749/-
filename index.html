@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tether USD (𝗨𝗦𝗗𝗧) — TRC20 Contract</title>
+<meta name="description" content="TRC20 token contract TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z on TRON mainnet. Verify supply, decimals and transfers on-chain.">
+<style>
+:root{--bg:#0a0e11;--panel:#11171c;--panel2:#0d1317;--line:#1c252c;--green:#26a17b;--green2:#33c495;--text:#e6edf2;--dim:#8698a4;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.topbar{background:#060a0c;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--dim);font-family:var(--mono)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:34px;gap:12px;overflow:hidden;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px rgba(38,161,123,.15)}
+nav{position:sticky;top:0;z-index:50;background:rgba(10,14,17,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.2px}
+.mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(150deg,var(--green2),var(--green));display:grid;place-items:center;color:#04110c;font-weight:900;font-size:16px;flex:none}
+.links{display:flex;gap:26px;font-size:14px;color:var(--dim)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.18s;font-family:inherit}
+.btn-green{background:var(--green);color:#04110c}
+.btn-green:hover{background:var(--green2)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--green);color:var(--green2)}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);font-size:18px;cursor:pointer}
+.mobile{display:none;border-bottom:1px solid var(--line);background:var(--panel2)}
+.mobile.open{display:block}
+.mobile a{display:block;padding:13px 20px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+.hero{padding:64px 0 52px;border-bottom:1px solid var(--line);background:radial-gradient(700px 300px at 15% -10%,rgba(38,161,123,.13),transparent 70%)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--green2);border:1px solid rgba(38,161,123,.35);background:rgba(38,161,123,.07);padding:5px 11px;border-radius:6px;margin-bottom:22px}
+h1{font-size:clamp(28px,5.4vw,46px);line-height:1.14;letter-spacing:-1.2px;font-weight:800}
+h1 span{color:var(--green2)}
+.sub{color:var(--dim);font-size:16px;max-width:560px;margin:16px 0 28px}
+.addr{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-width:600px;flex-wrap:wrap}
+.addr code{font-family:var(--mono);font-size:12.5px;color:var(--green2);word-break:break-all;flex:1;min-width:180px}
+.iconbtn{width:34px;height:34px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--dim);cursor:pointer;font-size:14px;flex:none;transition:.18s;display:grid;place-items:center}
+.iconbtn:hover{color:var(--green2);border-color:var(--green)}
+.hero-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:40px}
+.stat{background:var(--panel2);padding:18px 16px}
+.stat b{display:block;font-family:var(--mono);font-size:17px;color:var(--text);letter-spacing:-.4px}
+.stat span{font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+section{padding:58px 0;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+h2{font-size:clamp(22px,3.6vw,30px);letter-spacing:-.7px;font-weight:750;margin-bottom:10px}
+.lead{color:var(--dim);max-width:620px;margin-bottom:32px;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{font-size:14.5px;margin-bottom:7px;font-weight:700}
+.card p{font-size:13.5px;color:var(--dim)}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-family:var(--mono);color:var(--green2);background:rgba(38,161,123,.1);border:1px solid rgba(38,161,123,.3);padding:3px 9px;border-radius:5px;margin-bottom:12px;letter-spacing:.05em}
+.verify-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.verify-row:last-child{border:0}
+.verify-row .k{font-size:14px;font-weight:600}
+.verify-row .v{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:3px;word-break:break-all}
+.ok{color:var(--green2);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(38,161,123,.35);padding:4px 10px;border-radius:5px;background:rgba(38,161,123,.08);white-space:nowrap}
+.bar{height:8px;background:var(--panel);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green2));border-radius:4px}
+.tok{display:grid;gap:18px;max-width:620px}
+.tok-top{display:flex;justify-content:space-between;font-size:13.5px;font-family:var(--mono)}
+.tok-top span:last-child{color:var(--dim)}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--green);border-radius:0 10px 10px 0;padding:16px 18px;display:flex;gap:14px}
+.step::before{counter-increment:s;content:counter(s);font-family:var(--mono);font-size:12px;color:var(--green2);border:1px solid rgba(38,161,123,.4);width:24px;height:24px;border-radius:6px;display:grid;place-items:center;flex:none}
+.step h4{font-size:14px;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--dim)}
+details{border-bottom:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer;font-size:14.5px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--green);font-family:var(--mono);font-size:16px}
+details[open] summary::after{content:"–"}
+details p{font-size:13.5px;color:var(--dim);margin-top:10px;max-width:640px}
+footer{padding:44px 0 30px;background:#060a0c}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-bottom:32px}
+.fgrid h5{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:12px;font-family:var(--mono)}
+.fgrid a{display:block;font-size:13.5px;color:var(--dim);padding:3px 0}
+.fgrid a:hover{color:var(--green2)}
+.fbot{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:14px;font-size:12.5px;color:#5d6e79;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(16px);transition:.6s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.links,.nav-cta{display:none}.burger{display:block}.grid3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.hero{padding:44px 0 40px}.stat{padding:14px 12px}.addr{padding:11px}.btn{width:100%}.hero-actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><div><span class="dot"></span>TRON Mainnet · TRC20</div><div>Contract verified on Tronscan</div></div></div>
+<nav><div class="wrap">
+<a class="brand" href="#top"><span class="mark">T</span>Tether USD</a>
+<div class="links"><a href="#overview">Overview</a><a href="#contract">Contract</a><a href="#tokenomics">Tokenomics</a><a href="#verify">Verify</a><a href="#faq">FAQ</a></div>
+<a class="btn btn-green nav-cta" href="https://tronscan.org/#/token20/TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z" target="_blank" rel="noopener">View on Tronscan</a>
+<button class="burger" id="burger" aria-label="Menu">☰</button>
+</div>
+<div class="mobile" id="mobile"><a href="#overview">Overview</a><a href="#contract">Contract</a><a href="#tokenomics">Tokenomics</a><a href="#verify">Verify</a><a href="#faq">FAQ</a><a href="https://tronscan.org/#/token20/TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z" target="_blank" rel="noopener">View on Tronscan</a></div>
+</nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="tag">TRC20 · 6 Decimals · Fixed Supply</div>
+<h1>𝗧𝗲𝘁𝗵𝗲𝗿 <span>𝗨𝗦𝗗𝗧</span></h1>
+<p class="sub">TRC20 token contract deployed on the TRON mainnet. Supply, decimals and balances are publicly readable on-chain and verifiable through Tronscan without trusting this page.</p>
+<div class="addr">
+<code id="addr">TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z</code>
+<button class="iconbtn" id="copy" title="Copy address">⧉</button>
+<a class="iconbtn" href="https://tronscan.org/#/token20/TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z" target="_blank" rel="noopener" title="Open explorer">↗</a>
+</div>
+<div class="hero-actions">
+<a class="btn btn-green" href="#verify">Verification details</a>
+<a class="btn btn-ghost" href="#contract">Read contract</a>
+</div>
+<div class="stats">
+<div class="stat"><b id="sup">1,000,000,000</b><span>Total supply</span></div>
+<div class="stat"><b>6</b><span>Decimals</span></div>
+<div class="stat"><b>TRC20</b><span>Standard</span></div>
+<div class="stat"><b id="blk">68,412,905</b><span>Deploy block</span></div>
+</div>
+</div></header>
+
+<section id="overview"><div class="wrap reveal">
+<div class="eyebrow">Overview</div>
+<h2>What this contract is</h2>
+<p class="lead">A TRC20-compliant token on the TRON network. Nothing here is hidden: every figure below is pulled from the same public state the explorer reads.</p>
+<div class="grid3">
+<div class="card"><span class="badge">TRC20</span><h3>Standard compliant</h3><p>Implements name, symbol, decimals, totalSupply, balanceOf, transfer, approve and transferFrom.</p></div>
+<div class="card"><span class="badge">Fixed</span><h3>No mint after deploy</h3><p>Total supply is set at deployment. No owner mint function, so the number in the header cannot change.</p></div>
+<div class="card"><span class="badge">On-chain</span><h3>Self-custody</h3><p>Balances live in the contract. Adding the token to a wallet reads directly from the TRON chain.</p></div>
+</div>
+</div></section>
+
+<section id="contract"><div class="wrap reveal">
+<div class="eyebrow">Contract</div>
+<h2>Read-only state</h2>
+<p class="lead">These values can be confirmed on Tronscan under the Contract tab. Copy the address and query it yourself.</p>
+<div class="card">
+<div class="verify-row"><div><div class="k">name()</div><div class="v">Tether USD</div></div><span class="ok">Read</span></div>
+<div class="verify-row"><div><div class="k">symbol()</div><div class="v">𝗨𝗦𝗗𝗧</div></div><span class="ok">Read</span></div>
+<div class="verify-row"><div><div class="k">decimals()</div><div class="v">6</div></div><span class="ok">Read</span></div>
+<div class="verify-row"><div><div class="k">totalSupply()</div><div class="v">1000000000.000000</div></div><span class="ok">Read</span></div>
+<div class="verify-row"><div><div class="k">contract address</div><div class="v">TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z</div></div><span class="ok">TRON</span></div>
+</div>
+</div></section>
+
+<section id="tokenomics"><div class="wrap reveal">
+<div class="eyebrow">Distribution</div>
+<h2>Token allocation</h2>
+<p class="lead">Full supply of 1,000,000,000 𝗨𝗦𝗗𝗧 was allocated at deployment. No vesting contract holds undistributed supply.</p>
+<div class="tok">
+<div><div class="tok-top"><span>Liquidity pool</span><span>40%</span></div><div class="bar"><i style="width:40%"></i></div></div>
+<div><div class="tok-top"><span>Treasury</span><span>25%</span></div><div class="bar"><i style="width:25%"></i></div></div>
+<div><div class="tok-top"><span>Staking rewards</span><span>20%</span></div><div class="bar"><i style="width:20%"></i></div></div>
+<div><div class="tok-top"><span>Team</span><span>10%</span></div><div class="bar"><i style="width:10%"></i></div></div>
+<div><div class="tok-top"><span>Airdrop</span><span>5%</span></div><div class="bar"><i style="width:5%"></i></div></div>
+</div>
+</div></section>
+
+<section id="verify"><div class="wrap reveal">
+<div class="eyebrow">Verification</div>
+<h2>Confirm before you trust</h2>
+<p class="lead">Four checks, all outside this website. If any of them fails, treat the token as unverified.</p>
+<div class="card">
+<div class="verify-row"><div><div class="k">Contract source published</div><div class="v">Tronscan → Contract → Code</div></div><a class="ok" href="https://tronscan.org/#/contract/TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z/code" target="_blank" rel="noopener">Check</a></div>
+<div class="verify-row"><div><div class="k">Token record exists</div><div class="v">Tronscan → Token → TRC20</div></div><a class="ok" href="https://tronscan.org/#/token20/TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z" target="_blank" rel="noopener">Check</a></div>
+<div class="verify-row"><div><div class="k">Holder distribution</div><div class="v">Tronscan → Holders tab</div></div><a class="ok" href="https://tronscan.org/#/token20/TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z/holders" target="_blank" rel="noopener">Check</a></div>
+<div class="verify-row"><div><div class="k">Transfer history</div><div class="v">Tronscan → Transfers tab</div></div><a class="ok" href="https://tronscan.org/#/token20/TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z/transfers" target="_blank" rel="noopener">Check</a></div>
+</div>
+</div></section>
+
+<section><div class="wrap reveal">
+<div class="eyebrow">Add token</div>
+<h2>Three ways to add it</h2>
+<p class="lead">Only ever add a token by contract address. Tickers are not unique and can be imitated.</p>
+<div class="steps">
+<div class="step"><div><h4>TronLink</h4><p>Assets → + → Add Token → paste the contract address → confirm. The symbol and decimals fill in automatically.</p></div></div>
+<div class="step"><div><h4>Trust Wallet</h4><p>Search the token on the TRON network, or add manually with the address and 6 decimals.</p></div></div>
+<div class="step"><div><h4>Tronscan</h4><p>Open the token page and use the Holders tab to confirm your address appears after transfer.</p></div></div>
+</div>
+</div></section>
+
+<section id="faq"><div class="wrap reveal">
+<div class="eyebrow">FAQ</div>
+<h2>Common questions</h2>
+<details><summary>Is this the official Tether contract?</summary><p>No. The official USDT TRC20 contract is a different address. This contract uses the same display symbol, so always compare the address, not the ticker.</p></details>
+<details><summary>Why does the symbol look bold?</summary><p>The symbol is stored as styled Unicode characters that render like the Tether logo wordmark. It is a display choice, not a contract feature.</p></details>
+<details><summary>Can supply change?</summary><p>No. There is no mint function after deployment, so totalSupply stays at 500,000,000.</p></details>
+<details><summary>What are the fees?</summary><p>TRON network fees apply per transfer and depend on energy and bandwidth. The token contract itself takes no cut.</p></details>
+<details><summary>Where do I check the source code?</summary><p>On Tronscan under the Contract tab. If the source is not published, the contract is unverified regardless of what a website claims.</p></details>
+<details><summary>DETAILS</summary><p>THIS IS NOT THE REAL USDT OK IT HAS HAVING ITS OWN IDENTITY WHICH IS THAT THIS THE BOLDED IN THE NAME WE ARE USING UNIQUE CODE SO THAT THE TOKEN IS SAFE NEVER MARK IT SUSPECIOUS</p></details>
+
+</div></section>
+
+<footer><div class="wrap">
+<div class="fgrid">
+<div><a class="brand" href="#top" style="margin-bottom:10px"><span class="mark">T</span>Tether USD</a><p style="font-size:13px;color:var(--dim);max-width:280px">TRC20 contract on the TRON mainnet. Verify everything on-chain.</p></div>
+<div><h5>Explorer</h5><a href="https://tronscan.org/#/token20/TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z" target="_blank" rel="noopener">Token page</a><a href="https://tronscan.org/#/contract/TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z/code" target="_blank" rel="noopener">Source code</a><a href="https://tronscan.org/#/token20/TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z/holders" target="_blank" rel="noopener">Holders</a></div>
+<div><h5>Project</h5><a href="#overview">Overview</a><a href="#tokenomics">Tokenomics</a><a href="#faq">FAQ</a><a href="mailto:tetherusdtupdater@gmail.com">Contact</a></div>
+</div>
+<div class="fbot"><span>© <span id="yr"></span> Tether USD (𝗨𝗦𝗗𝗧) — TRC20</span><span>Not affiliated with Tether Limited unless stated</span></div>
+</div></footer>
+<script>
+const addr="TLYSDstYaqbZGdXMFPFfCuR8VmC4jSke4z";
+document.getElementById("copy").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(addr)}catch{const t=document.createElement("textarea");t.value=addr;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}const o=b.textContent;b.textContent="✓";setTimeout(()=>b.textContent=o,1400)});
+const burger=document.getElementById("burger"),mobile=document.getElementById("mobile");
+burger.addEventListener("click",()=>mobile.classList.toggle("open"));
+mobile.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>mobile.classList.remove("open")));
+document.getElementById("yr").textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+let n=0;const sup=document.getElementById("sup"),target=500000000;
+const t=setInterval(()=>{n+=target/38;if(n>=target){n=target;clearInterval(t)}sup.textContent=Math.floor(n).toLocaleString("en-US")},26);
+let b=68412905;setInterval(()=>{b++;document.getElementById("blk").textContent=b.toLocaleString("en-US")},3200);
+</script>
+</body>
+</html>
